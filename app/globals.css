@@ -12,15 +12,53 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/*@media (prefers-color-scheme: dark) {*/
+/*  :root {*/
+/*    --background: #0a0a0a;*/
+/*    --foreground: #ededed;*/
+/*  }*/
+/*}*/
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Desktop styles - row layout for larger screens */
+@media (min-width: 769px) {
+  .show-header-container {
+    flex-direction: row !important;
+  }
+
+  .episode-card-container {
+    flex-direction: row !important;
+  }
+
+  .show-image-responsive {
+    width: 300px !important;
+  }
+
+  .episode-image-responsive {
+    width: 160px !important;
+    height: 90px !important;
+  }
+}
+
+/* Mobile styles - column layout and full-width images */
+.show-header-container {
+  flex-direction: column;
+}
+
+.episode-card-container {
+  flex-direction: column;
+}
+
+.show-image-responsive {
+  width: 100%;
+}
+
+.episode-image-responsive {
+  width: 100%;
+  height: 200px;
 }

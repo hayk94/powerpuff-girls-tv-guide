@@ -27,7 +27,8 @@ export function EpisodeCard({ episode }: EpisodeCardProps) {
       style={{ textDecoration: "none", color: "inherit" }}
     >
       <Box xcss={episodeCardStyles} style={{ borderRadius: "8px" }}>
-        <Box
+        <div
+          className="episode-card-container"
           style={{
             display: "flex",
             gap: "1rem",
@@ -46,7 +47,7 @@ export function EpisodeCard({ episode }: EpisodeCardProps) {
             runtime={episode.runtime}
             summary={episode.summary ? stripHtml(episode.summary) : null}
           />
-        </Box>
+        </div>
       </Box>
     </Link>
   );

@@ -1,6 +1,5 @@
 "use client";
 
-import { Box } from "@atlaskit/primitives";
 import Image from "next/image";
 
 interface EpisodeImageProps {
@@ -10,17 +9,16 @@ interface EpisodeImageProps {
 
 export function EpisodeImage({ src, alt }: EpisodeImageProps) {
   return (
-    <Box
+    <div
+      className="episode-image-responsive"
       style={{
         position: "relative",
-        width: "160px",
-        height: "90px",
         borderRadius: "4px",
         overflow: "hidden",
         flexShrink: 0,
       }}
     >
       <Image src={src} alt={alt} fill style={{ objectFit: "cover" }} />
-    </Box>
+    </div>
   );
 }

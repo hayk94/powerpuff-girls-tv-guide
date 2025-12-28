@@ -1,6 +1,5 @@
 "use client";
 
-import { Box } from "@atlaskit/primitives";
 import Image from "next/image";
 
 interface ShowImageProps {
@@ -11,13 +10,14 @@ interface ShowImageProps {
 
 export function ShowImage({ src, alt, priority = false }: ShowImageProps) {
   return (
-    <Box
+    <div
+      className="show-image-responsive"
       style={{
         position: "relative",
-        width: "300px",
         height: "450px",
         borderRadius: "8px",
         overflow: "hidden",
+        flexShrink: 0,
       }}
     >
       <Image
@@ -27,6 +27,6 @@ export function ShowImage({ src, alt, priority = false }: ShowImageProps) {
         style={{ objectFit: "cover" }}
         priority={priority}
       />
-    </Box>
+    </div>
   );
 }

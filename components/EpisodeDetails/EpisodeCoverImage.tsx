@@ -15,7 +15,8 @@ export function EpisodeCoverImage({ src, alt }: EpisodeCoverImageProps) {
         position: "relative",
         width: "100%",
         maxWidth: "800px",
-        height: "450px",
+        aspectRatio: "16 / 9",
+        minHeight: "250px",
         borderRadius: "8px",
         overflow: "hidden",
       }}

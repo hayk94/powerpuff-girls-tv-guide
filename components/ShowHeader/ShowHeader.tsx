@@ -1,6 +1,5 @@
 "use client";
 
-import { Box } from "@atlaskit/primitives";
 import { Show } from "@/types/tv-show";
 import { stripHtml } from "@/lib/utils";
 import { ShowImage } from "./ShowImage";
@@ -12,11 +11,11 @@ interface ShowHeaderProps {
 
 export function ShowHeader({ show }: ShowHeaderProps) {
   return (
-    <Box
+    <div
+      className="show-header-container"
       style={{
         display: "flex",
         gap: "2rem",
-        flexDirection: "row",
         alignItems: "flex-start",
       }}
     >
@@ -33,6 +32,6 @@ export function ShowHeader({ show }: ShowHeaderProps) {
         network={show.network?.name ?? null}
         summary={stripHtml(show.summary)}
       />
-    </Box>
+    </div>
   );
 }
