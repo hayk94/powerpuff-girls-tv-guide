@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import Button from "@atlaskit/button";
 
 export function BackButton() {
   return (
-    <Link href="/">
-      <Button appearance="subtle">← Back to Show</Button>
+    <Link href="/" className="inline-block px-4 py-2 text-blue-600 hover:text-blue-800 hover:underline">
+      ← Back to Show
     </Link>
   );
 }

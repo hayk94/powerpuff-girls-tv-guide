@@ -1,6 +1,5 @@
 "use client";
 
-import { Inline } from "@atlaskit/primitives";
 import { GenreBadge } from "./GenreBadge";
 
 interface GenreListProps {
@@ -9,10 +8,10 @@ interface GenreListProps {
 
 export function GenreList({ genres }: GenreListProps) {
   return (
-    <Inline space="space.100" alignBlock="center">
+    <div className="flex flex-wrap gap-2 items-center">
       {genres.map((genre) => (
         <GenreBadge key={genre} genre={genre} />
       ))}
-    </Inline>
+    </div>
   );
 }

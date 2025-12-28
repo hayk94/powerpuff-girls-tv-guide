@@ -25,51 +25,8 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Desktop styles - row layout for larger screens */
-@media (min-width: 769px) {
-  .show-header-container {
-    flex-direction: row !important;
-  }
-
-  .episode-card-container {
-    flex-direction: row !important;
-  }
-
-  .show-image-responsive {
-    width: 300px !important;
-  }
-
-  .episode-image-responsive {
-    width: 160px !important;
-    height: 90px !important;
-  }
-}
-
-/* Mobile styles - column layout and full-width images */
-.show-header-container {
-  flex-direction: column;
-}
-
-.episode-card-container {
-  flex-direction: column;
-}
-
-.show-image-responsive {
-  width: 100%;
-}
-
-.episode-image-responsive {
-  width: 100%;
-  height: 200px;
-}
-
-/* Loading animations */
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+/* Remove default link styling */
+a {
+  color: inherit;
+  text-decoration: none;
 }

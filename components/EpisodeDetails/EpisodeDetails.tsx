@@ -1,6 +1,5 @@
 "use client";
 
-import { Box, Stack } from "@atlaskit/primitives";
 import { Episode } from "@/types/tv-show";
 import { stripHtml } from "@/lib/utils";
 import { BackButton } from "./BackButton";
@@ -14,28 +13,24 @@ interface EpisodeDetailsProps {
 
 export function EpisodeDetails({ episode }: EpisodeDetailsProps) {
   return (
-    <Box padding="space.600">
-      <Stack space="space.600">
-        <Box>
-          <BackButton />
-        </Box>
+    <>
+      <BackButton />
 
-        <EpisodeHeader
-          season={episode.season}
-          number={episode.number}
-          name={episode.name}
-          airdate={episode.airdate}
-          runtime={episode.runtime}
-        />
+      <EpisodeHeader
+        season={episode.season}
+        number={episode.number}
+        name={episode.name}
+        airdate={episode.airdate}
+        runtime={episode.runtime}
+      />
 
-        {episode.image && (
-          <EpisodeCoverImage src={episode.image.original} alt={episode.name} />
-        )}
+      {episode.image && (
+        <EpisodeCoverImage src={episode.image.original} alt={episode.name} />
+      )}
 
-        {episode.summary && (
-          <EpisodeSummary summary={stripHtml(episode.summary)} />
-        )}
-      </Stack>
-    </Box>
+      {episode.summary && (
+        <EpisodeSummary summary={stripHtml(episode.summary)} />
+      )}
+    </>
   );
 }

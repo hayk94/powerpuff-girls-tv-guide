@@ -1,23 +1,13 @@
 "use client";
 
-import { Box } from "@atlaskit/primitives";
-
 interface GenreBadgeProps {
   genre: string;
 }
 
 export function GenreBadge({ genre }: GenreBadgeProps) {
   return (
-    <Box
-      padding="space.050"
-      style={{
-        backgroundColor: "var(--ds-background-accent-blue-subtler)",
-        borderRadius: "4px",
-        padding: "4px 8px",
-        fontSize: "0.875rem",
-      }}
-    >
+    <span className="px-2 py-1 rounded text-sm bg-blue-100 text-blue-800">
       {genre}
-    </Box>
+    </span>
   );
 }

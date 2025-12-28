@@ -1,7 +1,5 @@
 "use client";
 
-import { Box } from "@atlaskit/primitives";
-
 interface ShowMetadataProps {
   status: string;
   premiered: string;
@@ -16,18 +14,10 @@ export function ShowMetadata({
   network,
 }: ShowMetadataProps) {
   return (
-    <Box>
-      <p
-        style={{
-          margin: 0,
-          fontSize: "0.875rem",
-          color: "var(--ds-text-subtlest)",
-        }}
-      >
-        {status} • {premiered}
-        {ended && ` - ${ended}`}
-        {network && ` • ${network}`}
-      </p>
-    </Box>
+    <p className="m-0 text-sm text-gray-600">
+      {status} • {premiered}
+      {ended && ` - ${ended}`}
+      {network && ` • ${network}`}
+    </p>
   );
 }

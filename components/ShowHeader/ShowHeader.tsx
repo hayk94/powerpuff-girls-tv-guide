@@ -11,14 +11,7 @@ interface ShowHeaderProps {
 
 export function ShowHeader({ show }: ShowHeaderProps) {
   return (
-    <div
-      className="show-header-container"
-      style={{
-        display: "flex",
-        gap: "2rem",
-        alignItems: "flex-start",
-      }}
-    >
+    <div className="flex flex-col md:flex-row gap-8 items-start">
       {show.image && (
         <ShowImage src={show.image.medium} alt={show.name} priority />
       )}

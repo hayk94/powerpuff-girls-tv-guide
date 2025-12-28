@@ -1,20 +1,8 @@
-"use client";
-
-import { Box, xcss } from "@atlaskit/primitives";
 import Link from "next/link";
 import { Episode } from "@/types/tv-show";
 import { stripHtml } from "@/lib/utils";
 import { EpisodeImage } from "./EpisodeImage";
 import { EpisodeInfo } from "./EpisodeInfo";
-
-const episodeCardStyles = xcss({
-  padding: "space.300",
-  backgroundColor: "color.background.neutral",
-  cursor: "pointer",
-  ":hover": {
-    backgroundColor: "color.background.neutral.hovered",
-  },
-});
 
 interface EpisodeCardProps {
   episode: Episode;
@@ -22,19 +10,9 @@ interface EpisodeCardProps {
 
 export function EpisodeCard({ episode }: EpisodeCardProps) {
   return (
-    <Link
-      href={`/episode/${episode.id}`}
-      style={{ textDecoration: "none", color: "inherit" }}
-    >
-      <Box xcss={episodeCardStyles} style={{ borderRadius: "8px" }}>
-        <div
-          className="episode-card-container"
-          style={{
-            display: "flex",
-            gap: "1rem",
-            alignItems: "flex-start",
-          }}
-        >
+    <Link href={`/episode/${episode.id}`}>
+      <div className="p-6 rounded-lg cursor-pointer bg-gray-100 hover:bg-gray-200 transition-colors">
+        <div className="flex flex-col md:flex-row gap-4 items-start">
           {episode.image && (
             <EpisodeImage src={episode.image.medium} alt={episode.name} />
           )}
@@ -48,7 +26,7 @@ export function EpisodeCard({ episode }: EpisodeCardProps) {
             summary={episode.summary ? stripHtml(episode.summary) : null}
           />
         </div>
-      </Box>
+      </div>
     </Link>
   );
 }

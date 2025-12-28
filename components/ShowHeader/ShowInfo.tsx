@@ -1,15 +1,7 @@
 "use client";
 
-import { Box, xcss } from "@atlaskit/primitives";
-import Heading from "@atlaskit/heading";
 import { GenreList } from "./GenreList";
 import { ShowMetadata } from "./ShowMetadata";
-
-const showInfoStyles = xcss({
-  display: "flex",
-  flexDirection: "column",
-  gap: "space.200",
-});
 
 interface ShowInfoProps {
   name: string;
@@ -31,8 +23,8 @@ export function ShowInfo({
   summary,
 }: ShowInfoProps) {
   return (
-    <Box xcss={showInfoStyles} style={{ flex: 1 }}>
-      <Heading size="xlarge">{name}</Heading>
+    <div className="flex flex-col gap-4 flex-1">
+      <h1 className="text-4xl font-bold m-0">{name}</h1>
 
       <GenreList genres={genres} />
 
@@ -43,9 +35,7 @@ export function ShowInfo({
         network={network}
       />
 
-      <Box>
-        <p style={{ margin: 0, lineHeight: 1.6 }}>{summary}</p>
-      </Box>
-    </Box>
+      <p className="m-0 leading-relaxed">{summary}</p>
+    </div>
   );
 }

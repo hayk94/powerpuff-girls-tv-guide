@@ -1,6 +1,5 @@
 "use client";
 
-import Heading from "@atlaskit/heading";
 import { Episode } from "@/types/tv-show";
 import { EpisodeCard } from "../EpisodeCard";
 
@@ -10,10 +9,10 @@ interface EpisodeListProps {
 
 export function EpisodeList({ episodes }: EpisodeListProps) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
-      <Heading size="large">Episodes</Heading>
+    <div className="flex flex-col gap-6">
+      <h2 className="text-3xl font-bold m-0">Episodes</h2>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+      <div className="flex flex-col gap-2">
         {episodes.map((episode) => (
           <EpisodeCard key={episode.id} episode={episode} />
         ))}

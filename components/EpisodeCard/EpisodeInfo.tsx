@@ -1,8 +1,3 @@
-"use client";
-
-import { Box } from "@atlaskit/primitives";
-import Heading from "@atlaskit/heading";
-
 interface EpisodeInfoProps {
   season: number;
   number: number;
@@ -21,30 +16,14 @@ export function EpisodeInfo({
   summary,
 }: EpisodeInfoProps) {
   return (
-    <Box style={{ flex: 1 }}>
-      <Heading size="small">
+    <div className="flex-1">
+      <h3 className="text-xl font-semibold m-0">
         S{season}E{number}: {name}
-      </Heading>
-      <p
-        style={{
-          margin: "0.5rem 0 0",
-          fontSize: "0.875rem",
-          color: "var(--ds-text-subtlest)",
-        }}
-      >
+      </h3>
+      <p className="mt-2 text-sm text-gray-600">
         {airdate} • {runtime} min
       </p>
-      {summary && (
-        <p
-          style={{
-            margin: "0.5rem 0 0",
-            fontSize: "0.875rem",
-            lineHeight: 1.5,
-          }}
-        >
-          {summary}
-        </p>
-      )}
-    </Box>
+      {summary && <p className="mt-2 text-sm leading-normal">{summary}</p>}
+    </div>
   );
 }

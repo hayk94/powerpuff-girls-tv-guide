@@ -1,6 +1,5 @@
 "use client";
 
-import { Box } from "@atlaskit/primitives";
 import Image from "next/image";
 
 interface EpisodeCoverImageProps {
@@ -10,18 +9,14 @@ interface EpisodeCoverImageProps {
 
 export function EpisodeCoverImage({ src, alt }: EpisodeCoverImageProps) {
   return (
-    <Box
-      style={{
-        position: "relative",
-        width: "100%",
-        maxWidth: "800px",
-        aspectRatio: "16 / 9",
-        minHeight: "250px",
-        borderRadius: "8px",
-        overflow: "hidden",
-      }}
-    >
-      <Image src={src} alt={alt} fill style={{ objectFit: "cover" }} priority />
-    </Box>
+    <div className="relative w-full max-w-[800px] aspect-video min-h-[250px] rounded-lg overflow-hidden">
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        className="object-cover"
+        priority
+      />
+    </div>
   );
 }

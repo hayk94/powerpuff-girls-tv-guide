@@ -10,21 +10,12 @@ interface ShowImageProps {
 
 export function ShowImage({ src, alt, priority = false }: ShowImageProps) {
   return (
-    <div
-      className="show-image-responsive"
-      style={{
-        position: "relative",
-        height: "450px",
-        borderRadius: "8px",
-        overflow: "hidden",
-        flexShrink: 0,
-      }}
-    >
+    <div className="relative h-[450px] w-full md:w-[300px] rounded-lg overflow-hidden shrink-0">
       <Image
         src={src}
         alt={alt}
         fill
-        style={{ objectFit: "cover" }}
+        className="object-cover"
         priority={priority}
       />
     </div>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import "@atlaskit/css-reset";
 import "./globals.css";
 
 export const metadata: Metadata = {

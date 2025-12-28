@@ -1,8 +1,5 @@
 "use client";
 
-import { Box, Stack } from "@atlaskit/primitives";
-import Heading from "@atlaskit/heading";
-
 interface EpisodeHeaderProps {
   season: number;
   number: number;
@@ -19,22 +16,14 @@ export function EpisodeHeader({
   runtime,
 }: EpisodeHeaderProps) {
   return (
-    <Stack space="space.400">
-      <Heading size="xlarge">
+    <div className="flex flex-col gap-4">
+      <h1 className="text-4xl font-bold m-0">
         S{season}E{number}: {name}
-      </Heading>
+      </h1>
 
-      <Box>
-        <p
-          style={{
-            margin: 0,
-            fontSize: "0.875rem",
-            color: "var(--ds-text-subtlest)",
-          }}
-        >
-          {airdate} • {runtime} min
-        </p>
-      </Box>
-    </Stack>
+      <p className="m-0 text-sm text-gray-600">
+        {airdate} • {runtime} min
+      </p>
+    </div>
   );
 }

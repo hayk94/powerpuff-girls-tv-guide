@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 interface EpisodeImageProps {
@@ -9,16 +7,8 @@ interface EpisodeImageProps {
 
 export function EpisodeImage({ src, alt }: EpisodeImageProps) {
   return (
-    <div
-      className="episode-image-responsive"
-      style={{
-        position: "relative",
-        borderRadius: "4px",
-        overflow: "hidden",
-        flexShrink: 0,
-      }}
-    >
-      <Image src={src} alt={alt} fill style={{ objectFit: "cover" }} />
+    <div className="relative w-full h-[200px] md:w-[160px] md:h-[90px] rounded overflow-hidden shrink-0">
+      <Image src={src} alt={alt} fill className="object-cover" />
     </div>
   );
 }
