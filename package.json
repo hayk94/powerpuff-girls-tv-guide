@@ -14,11 +14,20 @@
     "test:coverage": "vitest --coverage"
   },
   "dependencies": {
+    "@atlaskit/button": "^23.9.2",
+    "@atlaskit/css-reset": "^7.3.10",
+    "@atlaskit/heading": "^5.2.16",
+    "@atlaskit/page": "^14.0.1",
+    "@atlaskit/page-layout": "^4.2.23",
+    "@atlaskit/primitives": "^17.0.0",
+    "@atlaskit/tokens": "^9.0.0",
+    "@compiled/react": "^0.19.0",
     "next": "16.1.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@atlaskit/eslint-plugin-design-system": "^13.29.3",
     "@tailwindcss/postcss": "^4",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.1",
