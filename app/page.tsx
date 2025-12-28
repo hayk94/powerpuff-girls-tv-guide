@@ -1,20 +1,20 @@
-"use client";
-
-import { Box, Stack } from "@atlaskit/primitives";
-import { mockEpisodes, mockShow } from "@/lib/mock-data";
+import { Suspense } from "react";
+import { fetchShow } from "@/lib/api";
 import { ShowHeader } from "@/components/ShowHeader";
-import { EpisodeList } from "@/components/EpisodeList";
+import { EpisodeListAsync } from "@/components/EpisodeList/EpisodeListAsync";
+import { EpisodeListSkeleton } from "@/components/EpisodeList/EpisodeListSkeleton";
+import { PageLayout } from "@/components/PageLayout";
 
-export default function ShowDetailsPage() {
-  const show = mockShow;
-  const episodes = mockEpisodes;
+export default async function ShowDetailsPage() {
+  // Fetch show data first (fast)
+  const show = await fetchShow();
 
   return (
-    <Box padding="space.600">
-      <Stack space="space.600">
-        <ShowHeader show={show} />
-        <EpisodeList episodes={episodes} />
-      </Stack>
-    </Box>
+    <PageLayout>
+      <ShowHeader show={show} />
+      <Suspense fallback={<EpisodeListSkeleton />}>
+        <EpisodeListAsync />
+      </Suspense>
+    </PageLayout>
   );
 }

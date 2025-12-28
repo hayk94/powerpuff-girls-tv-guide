@@ -62,3 +62,14 @@ body {
   width: 100%;
   height: 200px;
 }
+
+/* Loading animations */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
