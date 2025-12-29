@@ -56,12 +56,13 @@ describe("EpisodeCard", () => {
     expect(image).toBeInTheDocument();
   });
 
-  it("should render without image if not provided", () => {
+  it("should render placeholder if image not provided", () => {
     const episodeWithoutImage = { ...mockEpisode, image: null };
     render(<EpisodeCard episode={episodeWithoutImage} />);
 
     const image = screen.queryByRole("img");
     expect(image).not.toBeInTheDocument();
+    expect(screen.getByText("No Image")).toBeInTheDocument();
   });
 
   it("should render without summary if not provided", () => {
