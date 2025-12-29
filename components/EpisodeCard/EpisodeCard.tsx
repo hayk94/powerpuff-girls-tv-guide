@@ -41,8 +41,8 @@ export function EpisodeCard({
       >
         <div className="flex flex-col md:flex-row gap-4 items-start">
           {episode.image ? (
-            <EpisodeImage 
-              src={episode.image.medium} 
+            <EpisodeImage
+              src={episode.image.medium}
               alt={`Cover image for ${episodeTitle}`}
             />
           ) : (

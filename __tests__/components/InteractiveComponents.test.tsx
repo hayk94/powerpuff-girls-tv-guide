@@ -232,7 +232,10 @@ describe("EpisodeGridCard", () => {
     render(<EpisodeGridCard episode={mockEpisode} />);
 
     const image = screen.getByRole("img");
-    expect(image).toHaveAttribute("alt", "Cover image for Season 2 Episode 5: Test Episode");
+    expect(image).toHaveAttribute(
+      "alt",
+      "Cover image for Season 2 Episode 5: Test Episode",
+    );
   });
 
   it("should render placeholder when no image", () => {
