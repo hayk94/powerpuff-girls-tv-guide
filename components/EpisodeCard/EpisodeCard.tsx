@@ -40,11 +40,15 @@ export function EpisodeCard({
         className="block p-6 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
       >
         <div className="flex flex-col md:flex-row gap-4 items-start">
-          {episode.image && (
-            <EpisodeImage
-              src={episode.image.medium}
+          {episode.image ? (
+            <EpisodeImage 
+              src={episode.image.medium} 
               alt={`Cover image for ${episodeTitle}`}
             />
+          ) : (
+            <div className="relative w-full h-[200px] md:w-[160px] md:h-[90px] rounded overflow-hidden shrink-0 bg-gray-300 flex items-center justify-center">
+              <span className="text-gray-700 text-sm">No Image</span>
+            </div>
           )}
 
           <EpisodeInfo
