@@ -10,7 +10,11 @@ interface ShowImageProps {
 
 export function ShowImage({ src, alt, priority = false }: ShowImageProps) {
   return (
-    <div className="relative h-[450px] w-full md:w-[300px] rounded-lg overflow-hidden shrink-0">
+    <div 
+      className="relative h-[450px] w-full md:w-[300px] rounded-lg overflow-hidden shrink-0"
+      role="img"
+      aria-label={alt}
+    >
       <Image
         src={src}
         alt={alt}

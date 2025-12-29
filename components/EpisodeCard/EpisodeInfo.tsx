@@ -1,4 +1,5 @@
 interface EpisodeInfoProps {
+  id?: string;
   season: number;
   number: number;
   name: string;
@@ -8,6 +9,7 @@ interface EpisodeInfoProps {
 }
 
 export function EpisodeInfo({
+  id,
   season,
   number,
   name,
@@ -17,10 +19,10 @@ export function EpisodeInfo({
 }: EpisodeInfoProps) {
   return (
     <div className="flex-1">
-      <h3 className="text-xl font-semibold m-0">
+      <h3 id={id} className="text-xl font-semibold m-0">
         S{season}E{number}: {name}
       </h3>
-      <p className="mt-2 text-sm text-gray-600">
+      <p className="mt-2 text-sm text-gray-600" aria-label={`Aired on ${airdate}, ${runtime} minutes`}>
         {airdate} • {runtime} min
       </p>
       {summary && <p className="mt-2 text-sm leading-normal">{summary}</p>}
