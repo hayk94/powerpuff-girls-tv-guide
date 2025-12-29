@@ -22,7 +22,10 @@ export function EpisodeInfo({
       <h3 id={id} className="text-xl font-semibold m-0">
         S{season}E{number}: {name}
       </h3>
-      <p className="mt-2 text-sm text-gray-600" aria-label={`Aired on ${airdate}, ${runtime} minutes`}>
+      <p
+        className="mt-2 text-sm text-gray-600"
+        aria-label={`Aired on ${airdate}, ${runtime} minutes`}
+      >
         {airdate} • {runtime} min
       </p>
       {summary && <p className="mt-2 text-sm leading-normal">{summary}</p>}

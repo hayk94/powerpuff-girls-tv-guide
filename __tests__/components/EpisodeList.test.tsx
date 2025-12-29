@@ -36,7 +36,9 @@ describe("EpisodeList", () => {
   it("should render episodes heading", () => {
     render(<EpisodeList episodes={mockEpisodes} />);
 
-    expect(screen.getByRole("heading", { name: /episodes/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /episodes/i }),
+    ).toBeInTheDocument();
   });
 
   it("should render all episodes", () => {
@@ -70,7 +72,9 @@ describe("EpisodeList", () => {
   it("should handle empty episodes array", () => {
     render(<EpisodeList episodes={[]} />);
 
-    expect(screen.getByRole("heading", { name: /episodes/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /episodes/i }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
   });
 });

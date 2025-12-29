@@ -13,7 +13,8 @@ const mockEpisode: Episode = {
   summary: "<p>The Powerpuff Girls must stop Mojo Jojo.</p>",
   image: {
     medium: "https://static.tvmaze.com/uploads/images/medium_landscape/1/2.jpg",
-    original: "https://static.tvmaze.com/uploads/images/original_untouched/1/2.jpg",
+    original:
+      "https://static.tvmaze.com/uploads/images/original_untouched/1/2.jpg",
   },
 };
 
@@ -25,7 +26,7 @@ describe("EpisodeCard", () => {
     expect(screen.getByText(/2016-11-18/)).toBeInTheDocument();
     expect(screen.getByText(/23 min/)).toBeInTheDocument();
     expect(
-      screen.getByText(/The Powerpuff Girls must stop Mojo Jojo./)
+      screen.getByText(/The Powerpuff Girls must stop Mojo Jojo./),
     ).toBeInTheDocument();
   });
 
@@ -50,7 +51,7 @@ describe("EpisodeCard", () => {
     render(<EpisodeCard episode={mockEpisode} />);
 
     const image = screen.getByAltText(
-      /Cover image for Season 1 Episode 1: Monkey See, Doggie Do/
+      /Cover image for Season 1 Episode 1: Monkey See, Doggie Do/,
     );
     expect(image).toBeInTheDocument();
   });
@@ -68,7 +69,7 @@ describe("EpisodeCard", () => {
     render(<EpisodeCard episode={episodeWithoutSummary} />);
 
     const summary = screen.queryByText(
-      /The Powerpuff Girls must stop Mojo Jojo./
+      /The Powerpuff Girls must stop Mojo Jojo./,
     );
     expect(summary).not.toBeInTheDocument();
   });
@@ -78,7 +79,7 @@ describe("EpisodeCard", () => {
 
     // Should render stripped text, not HTML tags
     expect(
-      screen.getByText(/The Powerpuff Girls must stop Mojo Jojo./)
+      screen.getByText(/The Powerpuff Girls must stop Mojo Jojo./),
     ).toBeInTheDocument();
     expect(screen.queryByText(/<p>/)).not.toBeInTheDocument();
   });

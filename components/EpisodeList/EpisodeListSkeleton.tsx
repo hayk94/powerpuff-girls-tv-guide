@@ -2,12 +2,20 @@
 
 export function EpisodeListSkeleton() {
   return (
-    <section aria-labelledby="episodes-heading" aria-busy="true" className="flex flex-col gap-6">
+    <section
+      aria-labelledby="episodes-heading"
+      aria-busy="true"
+      className="flex flex-col gap-6"
+    >
       <h2 id="episodes-heading" className="text-3xl font-bold m-0">
         Episodes
       </h2>
 
-      <div className="flex flex-col gap-2" role="list" aria-label="Loading episodes">
+      <div
+        className="flex flex-col gap-2"
+        role="list"
+        aria-label="Loading episodes"
+      >
         {[1, 2, 3].map((i) => (
           <div
             key={i}

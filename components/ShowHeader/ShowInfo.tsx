@@ -23,8 +23,13 @@ export function ShowInfo({
   summary,
 }: ShowInfoProps) {
   return (
-    <section aria-labelledby="show-title" className="flex flex-col gap-4 flex-1">
-      <h1 id="show-title" className="text-4xl font-bold m-0">{name}</h1>
+    <section
+      aria-labelledby="show-title"
+      className="flex flex-col gap-4 flex-1"
+    >
+      <h1 id="show-title" className="text-4xl font-bold m-0">
+        {name}
+      </h1>
 
       <div aria-label="Show genres">
         <GenreList genres={genres} />

@@ -6,15 +6,25 @@ import { BackButton } from "./BackButton";
 import { EpisodeHeader } from "./EpisodeHeader";
 import { EpisodeCoverImage } from "./EpisodeCoverImage";
 import { EpisodeSummary } from "./EpisodeSummary";
+import { FavoriteButton } from "../FavoriteButton";
+import { useFavorites } from "@/hooks/useFavorites";
 
 interface EpisodeDetailsProps {
   episode: Episode;
 }
 
 export function EpisodeDetails({ episode }: EpisodeDetailsProps) {
+  const { isFavorite, toggleFavorite } = useFavorites();
+
   return (
     <>
-      <BackButton />
+      <div className="flex items-start justify-between gap-4">
+        <BackButton />
+        <FavoriteButton
+          isFavorite={isFavorite(episode.id)}
+          onToggle={() => toggleFavorite(episode.id)}
+        />
+      </div>
 
       <EpisodeHeader
         season={episode.season}

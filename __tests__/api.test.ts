@@ -11,7 +11,8 @@ const mockShow = {
   network: { name: "Cartoon Network" },
   summary: "<p>The Powerpuff Girls save the day.</p>",
   image: {
-    medium: "https://static.tvmaze.com/uploads/images/medium_portrait/53/133556.jpg",
+    medium:
+      "https://static.tvmaze.com/uploads/images/medium_portrait/53/133556.jpg",
     original:
       "https://static.tvmaze.com/uploads/images/original_untouched/53/133556.jpg",
   },
@@ -71,7 +72,7 @@ describe("API functions", () => {
 
       expect(global.fetch).toHaveBeenCalledWith(
         "https://api.tvmaze.com/shows/6771",
-        { next: { revalidate: 3600 } }
+        { next: { revalidate: 3600 } },
       );
       expect(result).toEqual(mockShow);
     });
@@ -84,13 +85,13 @@ describe("API functions", () => {
       });
 
       await expect(fetchShow()).rejects.toThrow(
-        "Failed to fetch show: Not Found"
+        "Failed to fetch show: Not Found",
       );
     });
 
     it("should throw error when network fails", async () => {
       (global.fetch as ReturnType<typeof vi.fn>).mockRejectedValueOnce(
-        new Error("Network error")
+        new Error("Network error"),
       );
 
       await expect(fetchShow()).rejects.toThrow("Network error");
@@ -108,7 +109,7 @@ describe("API functions", () => {
 
       expect(global.fetch).toHaveBeenCalledWith(
         "https://api.tvmaze.com/shows/6771/episodes",
-        { next: { revalidate: 3600 } }
+        { next: { revalidate: 3600 } },
       );
       expect(result).toEqual(mockEpisodes);
       expect(result).toHaveLength(2);
@@ -122,7 +123,7 @@ describe("API functions", () => {
       });
 
       await expect(fetchEpisodes()).rejects.toThrow(
-        "Failed to fetch episodes: Internal Server Error"
+        "Failed to fetch episodes: Internal Server Error",
       );
     });
   });
@@ -139,7 +140,7 @@ describe("API functions", () => {
 
       expect(global.fetch).toHaveBeenCalledWith(
         "https://api.tvmaze.com/episodes/657308",
-        { next: { revalidate: 3600 } }
+        { next: { revalidate: 3600 } },
       );
       expect(result).toEqual(mockEpisode);
     });
@@ -152,7 +153,7 @@ describe("API functions", () => {
       });
 
       await expect(fetchEpisode(999999)).rejects.toThrow(
-        "Failed to fetch episode: Not Found"
+        "Failed to fetch episode: Not Found",
       );
     });
 

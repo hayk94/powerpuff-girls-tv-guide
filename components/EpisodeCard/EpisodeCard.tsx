@@ -3,24 +3,46 @@ import { Episode } from "@/types/tv-show";
 import { stripHtml } from "@/lib/utils";
 import { EpisodeImage } from "./EpisodeImage";
 import { EpisodeInfo } from "./EpisodeInfo";
+import { FavoriteButton } from "../FavoriteButton";
 
 interface EpisodeCardProps {
   episode: Episode;
+  isFavorite?: boolean;
+  onToggleFavorite?: (episodeId: number) => void;
 }
 
-export function EpisodeCard({ episode }: EpisodeCardProps) {
+export function EpisodeCard({
+  episode,
+  isFavorite = false,
+  onToggleFavorite,
+}: EpisodeCardProps) {
   const episodeTitle = `Season ${episode.season} Episode ${episode.number}: ${episode.name}`;
-  
+
+  const handleFavoriteClick = (e?: React.MouseEvent) => {
+    e?.preventDefault();
+    e?.stopPropagation();
+    onToggleFavorite?.(episode.id);
+  };
+
   return (
     <article className="relative">
-      <Link 
+      {onToggleFavorite && (
+        <div className="absolute top-4 right-4 z-10">
+          <FavoriteButton
+            isFavorite={isFavorite}
+            onToggle={handleFavoriteClick}
+          />
+        </div>
+      )}
+
+      <Link
         href={`/episode/${episode.id}`}
         className="block p-6 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
       >
         <div className="flex flex-col md:flex-row gap-4 items-start">
           {episode.image && (
-            <EpisodeImage 
-              src={episode.image.medium} 
+            <EpisodeImage
+              src={episode.image.medium}
               alt={`Cover image for ${episodeTitle}`}
             />
           )}
