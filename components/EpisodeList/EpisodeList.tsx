@@ -42,7 +42,7 @@ export function EpisodeList({ episodes }: EpisodeListProps) {
     setViewMode(viewMode === "list" ? "grid" : "list");
   };
 
-  const isGridView = (isMounted ? viewMode : "list") === "grid";
+  const isGridView = (isMounted ? viewMode : "grid") === "grid";
   const containerClass = isGridView
     ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
     : "flex flex-col gap-2";
@@ -56,7 +56,7 @@ export function EpisodeList({ episodes }: EpisodeListProps) {
 
         <div className="flex flex-col sm:flex-row gap-2">
           <ViewToggle
-            viewMode={isMounted ? viewMode : "list"}
+            viewMode={isMounted ? viewMode : "grid"}
             onToggle={toggleViewMode}
           />
           <FavoritesFilter
